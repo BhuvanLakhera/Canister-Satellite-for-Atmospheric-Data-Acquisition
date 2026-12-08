@@ -1,5 +1,6 @@
 <h1 align="center">CanSat — Atmospheric Data Acquisition</h1>
 <p align="center"><strong>Electronics, embedded sensing and wireless telemetry in a team-built payload</strong></p>
+<p align="center"><a href="https://bhuvanlakhera.github.io/projects/cansat.html">Project overview</a></p>
 <p align="center"><img src="media/assembled-prototype.jpg" width="900" alt="Physical CanSat prototype with its removable shell, electronics stack, reaction-wheel assembly and battery compartment"></p>
 
 My team and I developed a CanSat to bring atmospheric sensing, onboard processing,
