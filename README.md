@@ -9,22 +9,21 @@ source and deliver useful readings to a ground station while the mission progres
 
 ## My role
 
-The team's mission plan listed me as Mission Control Officer. My primary
-engineering work was in **sensor integration, embedded data acquisition and wireless
-telemetry**, including the Zigbee link and ground-station data path. The CDR
-identified me as Housekeeping Subsystem Officer. I coauthored the later project
-report; the structure, parachutes and recovery mechanisms were wider team efforts.
+I designed and integrated the electronics for sensor acquisition and wireless
+telemetry, including the Zigbee link and ground-station data path. I was assigned
+Mission Control Officer in the mission plan and Housekeeping Subsystem Officer
+in the critical design review. The mechanical structure and recovery mechanisms
+were developed as part of the wider team project.
 
 ## How the system fits together
 
 ![Functional overview of the electronics and communication configuration described in the 2024 team report](media/system-architecture.svg)
 
-The later report describes two Arduino Nano controllers: one for sensor acquisition
-and telemetry, and a second for the reaction-wheel electronics. That account
-assigns distinct data-handling and attitude-control roles and describes local
-SD-card recording alongside the ground-station radio link.
-Both diagrams summarize the later report's functional description; they are not
-independent confirmation of every connection on the final assembled hardware.
+The 2024 design separates data acquisition from attitude control using two
+Arduino Nano controllers. One collects readings, records data to an SD card and
+sends telemetry to the ground station. The second controls the reaction-wheel
+electronics. The diagrams show the functional design rather than a verified
+wiring schematic.
 
 | Subsystem | Components documented in the 2024 report | Role |
 |---|---|---|
@@ -35,9 +34,8 @@ independent confirmation of every connection on the final assembled hardware.
 | Communications | XBee / Zigbee S2C Pro, directional ground antenna | Telemetry downlink and command return path |
 | Power | Three lithium-ion cells in series, buck regulation, external test-power input | Supply distribution and bench integration |
 
-The earlier design reviews also considered Teensy and Vega controllers. The
-[engineering notes](docs/engineering-notes.md) explain how those documents differ
-from the later prototype report.
+Earlier design reviews explored Teensy and Vega controllers. See the
+[engineering notes](docs/engineering-notes.md) for the design evolution.
 
 ## From a sensor reading to the ground station
 
@@ -48,57 +46,53 @@ mission state. The radio carried those fields to the ground station, where an
 interface displayed selected channels and provided a CSV-export workflow. Local
 storage offered another route to retrieving telemetry after a test.
 
-The flight-software design used six mission states: **boot, idle, launched,
-descending, parachute deployed and landed**. The report also describes averaging
-sensor readings before presenting them. These were practical embedded-system
-problems: organizing acquisition, tracking state and making the output inspectable.
+The flight-software design uses six mission states: **boot, idle, launched,
+descending, parachute deployed and landed**. Sensor readings can be averaged
+before transmission. The state and packet counters help the ground station
+follow the mission as it progresses.
 
 ## Integration and testing
 
 <table>
 <tr>
-<td width="50%"><img src="media/temperature-acquisition.png" width="600" alt="Temperature acquisition and averaging examples reproduced from the team report"><br><strong>Sensor bring-up</strong><br>The report's temperature captures show acquisition and an averaging example. They cover different time windows.</td>
+<td width="50%"><img src="media/temperature-acquisition.png" width="600" alt="Temperature acquisition and averaging examples reproduced from the team report"><br><strong>Sensor bring-up</strong><br>Temperature acquisition and an averaging example.</td>
 <td width="50%"><img src="media/ground-station-prototype.png" width="600" alt="Ground-control interface prototype with sample readings, telemetry controls and CSV export"><br><strong>Ground-station interface</strong><br>A prototype display for sensor channels, mission state, commands and recorded data.</td>
 </tr>
 </table>
 
-The hardware photographs show the assembled electronics and modular enclosure.
-The documentation also records radio-link testing and parachute experiments with
-dummy payloads. Together, these show the work involved in moving from subsystem
-choices to an integrated prototype.
+Integration involved fitting the electronics into the payload, testing sensor
+acquisition and the wireless link, and working with the team on the recovery
+system.
 
 ## What the recorded results show
 
 ![XCTU radio-test plot and counters showing 100 packets sent, 32 received and 68 lost](media/radio-test-capture.png)
 
-One XCTU capture in the team report shows **32 packets received from 100 sent**,
-with **68 lost**. It is a useful troubleshooting record, rather than a successful
-range demonstration: the image has no corresponding distance log or repeat trials.
+In one XCTU radio-link test, **32 of 100 packets were received** and **68 were
+lost**. The result highlights the communication-reliability problem. The test
+record does not include distance measurements or repeat trials.
 
-The sensor captures and interface screens document acquisition and presentation,
-not calibrated sensor accuracy or a measured filtering improvement. The main lesson
-I took from the project was that a working sensor, a radio connection and a readable
-interface must be tested together; selecting components alone does not complete
-the system.
+My main takeaway was that sensor acquisition, wireless transmission and the
+ground-station interface need to work as a complete system. The sensor captures
+show data acquisition and presentation; measuring calibration accuracy and
+filtering improvements would require further tests.
 
 ## Parachute prototype work
 
 ![Team photographs of two parachute prototype drop tests using dummy payloads](media/drop-test-prototypes.jpg)
 
-These photographs show the team's parachute prototypes and dummy-payload tests.
-They preserve the distinction between testing a descent mechanism and flying the
-complete instrumented CanSat.
+The team tested parachute prototypes with dummy payloads to study the recovery
+mechanism separately from the complete instrumented CanSat.
 
 ## Documentation and acknowledgments
 
-This page draws on the NAMBI team's 2022–23 design reviews and a 2024 project report
-coauthored by Mohit, Himanshu, Yashika Yadav and Bhuvan Lakhera. Hardware and recovery
-work were team efforts. The selected photographs and captures are reproduced with
-permission; new diagrams summarize the documented system.
+Team documentation: 2022–23 CanSat design reviews and the 2024 project report
+by Mohit, Himanshu, Yashika Yadav and Bhuvan Lakhera. Photographs and captures
+are reproduced with permission.
 
-The report contains design budgets and estimated descent performance, but the
-available project folder has no raw flight or telemetry files from which to verify
-endurance, range or descent-rate statistics. Full firmware and CAD are not included.
+The repository contains the system design and test records. Complete firmware,
+CAD and raw flight logs are not available; range, endurance and descent-rate
+estimates remain design figures.
 [Engineering notes and figure context](docs/engineering-notes.md) ·
 [Media attribution and rights](MEDIA_RIGHTS.md).
 
