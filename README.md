@@ -102,4 +102,4 @@ endurance, range or descent-rate statistics. Full firmware and CAD are not inclu
 [Engineering notes and figure context](docs/engineering-notes.md) ·
 [Media attribution and rights](MEDIA_RIGHTS.md).
 
-For my later work in robot learning, see [Go2 RL Locomotion](https://github.com/Bhuvanlakhera23/go2-rl-locomotion).
+For my later work in robot learning, see [Go2 RL Locomotion](https://github.com/BhuvanLakhera/go2-rl-locomotion).
