@@ -8,7 +8,7 @@ wireless telemetry and a recovery mechanism into a compact payload. The challeng
 was integration: the electronics had to fit the mechanical assembly, share a power
 source and deliver useful readings to a ground station while the mission progressed.
 
-## My role
+## My contribution
 
 I designed and integrated the electronics for sensor acquisition and wireless
 telemetry, including the Zigbee link and ground-station data path. I was assigned
@@ -16,7 +16,7 @@ Mission Control Officer in the mission plan and Housekeeping Subsystem Officer
 in the critical design review. The mechanical structure and recovery mechanisms
 were developed as part of the wider team project.
 
-## How the system fits together
+## Electronics architecture
 
 ![Functional overview of the electronics and communication configuration described in the 2024 team report](media/system-architecture.svg)
 
@@ -42,9 +42,9 @@ Earlier design reviews explored Teensy and Vega controllers. See the
 
 ![Telemetry data flow described in the 2024 team report](media/telemetry-data-flow.svg)
 
-The data-handling design grouped sensor values with a timestamp, packet count and
+Telemetry packets combine sensor readings with a timestamp, packet count and
 mission state. The radio carried those fields to the ground station, where an
-interface displayed selected channels and provided a CSV-export workflow. Local
+interface displayed selected channels and supported CSV export. Local
 storage offered another route to retrieving telemetry after a test.
 
 The flight-software design uses six mission states: **boot, idle, launched,
@@ -65,20 +65,19 @@ Integration involved fitting the electronics into the payload, testing sensor
 acquisition and the wireless link, and working with the team on the recovery
 system.
 
-## What the recorded results show
+## Wireless link reliability
 
 ![XCTU radio-test plot and counters showing 100 packets sent, 32 received and 68 lost](media/radio-test-capture.png)
 
 In one XCTU radio-link test, **32 of 100 packets were received** and **68 were
-lost**. The result highlights the communication-reliability problem. The test
-record does not include distance measurements or repeat trials.
+lost**. The result identifies a wireless reliability problem. Distance and repeat-trial measurements are unavailable.
 
 My main takeaway was that sensor acquisition, wireless transmission and the
 ground-station interface need to work as a complete system. The sensor captures
 show data acquisition and presentation; measuring calibration accuracy and
 filtering improvements would require further tests.
 
-## Parachute prototype work
+## Recovery mechanism testing
 
 ![Team photographs of two parachute prototype drop tests using dummy payloads](media/drop-test-prototypes.jpg)
 
@@ -94,7 +93,7 @@ are reproduced with permission.
 The repository contains the system design and test records. Complete firmware,
 CAD and raw flight logs are not available; range, endurance and descent-rate
 estimates remain design figures.
-[Engineering notes and figure context](docs/engineering-notes.md) ·
+[Engineering notes and test details](docs/engineering-notes.md) ·
 [Media attribution and rights](MEDIA_RIGHTS.md).
 
 For my later work in robot learning, see [Go2 RL Locomotion](https://github.com/BhuvanLakhera/go2-rl-locomotion).
